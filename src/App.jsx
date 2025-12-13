@@ -1,11 +1,22 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, Play, Pause, Sparkles, Zap, TrendingUp, Mail, ChevronLeft, ChevronRight, ArrowLeft, Shield, Lock } from "lucide-react";
+import { Download, Play, Pause, Sparkles, Zap, TrendingUp, Mail, ChevronLeft, ChevronRight, ArrowLeft, Shield, Lock, Eye, Share2, ExternalLink } from "lucide-react";
 import videos from "./videos.js";
 
 const VIDEOS_PER_PAGE = 12;
 
-const VideoCard = ({ video, index }) => {
+const generateSlug = (title) => {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+};
+
+const findVideoBySlug = (slug) => {
+  return videos.find(v => generateSlug(v.title) === slug);
+};
+
+const VideoCard = ({ video, index, onVideoClick }) => {
   const videoRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -30,7 +41,8 @@ const VideoCard = ({ video, index }) => {
     }
   }, [isVisible, isPlaying]);
 
-  const handleDownload = () => {
+  const handleDownload = (e) => {
+    e.stopPropagation();
     if (!video.src) return;
     setIsDownloading(true);
     const link = document.createElement("a");
@@ -42,13 +54,19 @@ const VideoCard = ({ video, index }) => {
     setTimeout(() => setIsDownloading(false), 1000);
   };
 
+  const handlePlayPause = (e) => {
+    e.stopPropagation();
+    setIsPlaying(!isPlaying);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 40, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.5, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
-      className="group relative"
+      className="group relative cursor-pointer"
+      onClick={() => onVideoClick(video)}
     >
       <div className="relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/5 border border-white/10 transition-transform duration-300 group-hover:scale-[1.02] group-hover:border-violet-500/30">
         <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
@@ -71,7 +89,7 @@ const VideoCard = ({ video, index }) => {
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setIsPlaying(!isPlaying)}
+              onClick={handlePlayPause}
               className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl opacity-80 hover:opacity-100 transition-opacity"
             >
               {isPlaying ? <Pause className="w-6 h-6 md:w-7 md:h-7" /> : <Play className="w-6 h-6 md:w-7 md:h-7 ml-0.5" />}
@@ -87,6 +105,13 @@ const VideoCard = ({ video, index }) => {
             >
               {video.category}
             </motion.span>
+          </div>
+
+          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-xs">
+              <Eye className="w-3 h-3" />
+              <span>View</span>
+            </div>
           </div>
         </div>
 
@@ -121,6 +146,191 @@ const VideoCard = ({ video, index }) => {
         </div>
       </div>
     </motion.div>
+  );
+};
+
+const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const relatedVideos = videos
+    .filter(v => v.category === video.category && v.id !== video.id)
+    .slice(0, 4);
+
+  useEffect(() => {
+    document.title = `${video.title} | Vertical Video Gallery`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [video]);
+
+  const handleDownload = () => {
+    if (!video.src) return;
+    setIsDownloading(true);
+    const link = document.createElement("a");
+    link.href = video.src;
+    link.download = video.filename || "download.mp4";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => setIsDownloading(false), 1000);
+  };
+
+  const handleShare = () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: video.title, text: video.description, url });
+    } else {
+      navigator.clipboard.writeText(url);
+    }
+  };
+
+  const handlePlayPause = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play().catch(() => {});
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0f] text-white">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[150px] animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 py-8">
+        <motion.button
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={onBack}
+          className="flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          Back to Gallery
+        </motion.button>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="relative aspect-[9/16] max-w-md mx-auto rounded-3xl overflow-hidden backdrop-blur-xl bg-white/5 border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-900/30 to-pink-900/30" />
+              <video
+                ref={videoRef}
+                src={video.src}
+                className="w-full h-full object-cover"
+                loop
+                playsInline
+                onClick={handlePlayPause}
+              />
+              
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handlePlayPause}
+                  className="w-20 h-20 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl"
+                >
+                  {isPlaying ? <Pause className="w-10 h-10" /> : <Play className="w-10 h-10 ml-1" />}
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="flex flex-col justify-center"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-500/20 to-pink-500/20 border border-violet-500/30 mb-6 w-fit">
+              <span className="text-sm font-medium text-violet-300">{video.category}</span>
+            </span>
+
+            <h1 className="text-4xl md:text-5xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-white">
+              {video.title}
+            </h1>
+
+            <p className="text-lg text-gray-400 mb-8 leading-relaxed">
+              {video.description}
+            </p>
+
+            <div className="flex flex-wrap gap-4 mb-8">
+              <motion.button
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleDownload}
+                disabled={!video.src || isDownloading}
+                className="flex-1 min-w-[200px] py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white shadow-lg shadow-violet-500/25 disabled:opacity-50 transition-all"
+              >
+                {isDownloading ? (
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                  />
+                ) : (
+                  <>
+                    <Download className="w-5 h-5" />
+                    Download Video
+                  </>
+                )}
+              </motion.button>
+
+              <motion.button
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleShare}
+                className="py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-all"
+              >
+                <Share2 className="w-5 h-5" />
+                Share
+              </motion.button>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <h3 className="font-semibold text-white mb-3">Video Details</h3>
+              <div className="space-y-2 text-sm text-gray-400">
+                <p><span className="text-gray-500">Category:</span> {video.category}</p>
+                <p><span className="text-gray-500">Format:</span> {video.filename?.split('.').pop()?.toUpperCase() || 'MP4'}</p>
+                <p><span className="text-gray-500">Orientation:</span> Vertical (9:16)</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {relatedVideos.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-20"
+          >
+            <h2 className="text-2xl font-bold text-white mb-8">More in {video.category}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {relatedVideos.map((relatedVideo, index) => (
+                <VideoCard
+                  key={relatedVideo.id}
+                  video={relatedVideo}
+                  index={index}
+                  onVideoClick={onVideoClick}
+                />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </div>
+    </div>
   );
 };
 
@@ -404,6 +614,7 @@ export default function Component() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const [currentView, setCurrentView] = useState("gallery");
+  const [selectedVideo, setSelectedVideo] = useState(null);
   
   const categories = ["All", ...new Set(videos.map((video) => video.category))];
 
@@ -418,6 +629,31 @@ export default function Component() {
     currentPage * VIDEOS_PER_PAGE
   );
 
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/video/')) {
+        const slug = hash.replace('#/video/', '');
+        const video = findVideoBySlug(slug);
+        if (video) {
+          setSelectedVideo(video);
+          setCurrentView("video");
+        }
+      } else if (hash === '#/terms') {
+        setCurrentView("terms");
+      } else if (hash === '#/privacy') {
+        setCurrentView("privacy");
+      } else {
+        setCurrentView("gallery");
+        setSelectedVideo(null);
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
     setCurrentPage(1);
@@ -428,12 +664,33 @@ export default function Component() {
     window.scrollTo({ top: 400, behavior: "smooth" });
   };
 
+  const handleVideoClick = (video) => {
+    const slug = generateSlug(video.title);
+    window.location.hash = `/video/${slug}`;
+  };
+
+  const handleBack = () => {
+    window.location.hash = '';
+  };
+
+  const handleTermsClick = () => {
+    window.location.hash = '/terms';
+  };
+
+  const handlePrivacyClick = () => {
+    window.location.hash = '/privacy';
+  };
+
+  if (currentView === "video" && selectedVideo) {
+    return <VideoDetailPage video={selectedVideo} onBack={handleBack} onVideoClick={handleVideoClick} />;
+  }
+
   if (currentView === "terms") {
-    return <TermsOfService onBack={() => setCurrentView("gallery")} />;
+    return <TermsOfService onBack={handleBack} />;
   }
 
   if (currentView === "privacy") {
-    return <PrivacyPolicy onBack={() => setCurrentView("gallery")} />;
+    return <PrivacyPolicy onBack={handleBack} />;
   }
 
   return (
@@ -509,9 +766,11 @@ export default function Component() {
               <p className="text-gray-500">
                 Showing {paginatedVideos.length} of {filteredVideos.length} videos
               </p>
-              <p className="text-gray-500">
-                Page {currentPage} of {totalPages}
-              </p>
+              {totalPages > 0 && (
+                <p className="text-gray-500">
+                  Page {currentPage} of {totalPages}
+                </p>
+              )}
             </div>
 
             <AnimatePresence mode="wait">
@@ -524,7 +783,7 @@ export default function Component() {
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
               >
                 {paginatedVideos.map((video, index) => (
-                  <VideoCard key={video.id} video={video} index={index} />
+                  <VideoCard key={video.id} video={video} index={index} onVideoClick={handleVideoClick} />
                 ))}
               </motion.div>
             </AnimatePresence>
@@ -555,13 +814,13 @@ export default function Component() {
               </p>
               <div className="flex items-center gap-6">
                 <button
-                  onClick={() => setCurrentView("terms")}
+                  onClick={handleTermsClick}
                   className="text-gray-500 hover:text-violet-400 text-sm transition-colors"
                 >
                   Terms of Service
                 </button>
                 <button
-                  onClick={() => setCurrentView("privacy")}
+                  onClick={handlePrivacyClick}
                   className="text-gray-500 hover:text-violet-400 text-sm transition-colors"
                 >
                   Privacy Policy
