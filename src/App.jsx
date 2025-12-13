@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Play, Pause, Sparkles, Zap, TrendingUp, Mail, ChevronLeft, ChevronRight, ArrowLeft, Shield, Lock, Eye, Share2, ExternalLink, Settings } from "lucide-react";
-import videos from "./videos.js";
+import staticVideos from "./videos.js";
 import { useAuth } from "./hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 import AdminPanel from "./components/AdminPanel";
 
 const VIDEOS_PER_PAGE = 12;
@@ -619,6 +620,17 @@ export default function Component() {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   
+  const { data: dbVideos, isLoading: videosLoading } = useQuery({
+    queryKey: ["/api/videos"],
+    queryFn: async () => {
+      const res = await fetch("/api/videos");
+      if (!res.ok) return [];
+      return res.json();
+    },
+    staleTime: 30000,
+  });
+
+  const videos = dbVideos?.length > 0 ? dbVideos : staticVideos;
   const categories = ["All", ...new Set(videos.map((video) => video.category))];
 
   const filteredVideos =
