@@ -15,8 +15,8 @@ const generateSlug = (title) => {
     .replace(/(^-|-$)/g, '');
 };
 
-const findVideoBySlug = (slug) => {
-  return videos.find(v => generateSlug(v.title) === slug);
+const findVideoBySlug = (slug, videoList) => {
+  return videoList.find(v => generateSlug(v.title) === slug);
 };
 
 const VideoCard = ({ video, index, onVideoClick }) => {
@@ -649,7 +649,7 @@ export default function Component() {
       const hash = window.location.hash;
       if (hash.startsWith('#/video/')) {
         const slug = hash.replace('#/video/', '');
-        const video = findVideoBySlug(slug);
+        const video = findVideoBySlug(slug, videos);
         if (video) {
           setSelectedVideo(video);
           setCurrentView("video");
@@ -669,7 +669,7 @@ export default function Component() {
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [videos]);
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
