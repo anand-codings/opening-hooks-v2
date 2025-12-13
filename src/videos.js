@@ -1,5 +1,4 @@
 const videos = [
-  [
     {
       id: 2,
       title: "Small Hula Hoop",
@@ -567,7 +566,6 @@ const videos = [
       src: "/Donkey-Takes-Tumble-.mov",
       category: "Wildlife",
     },
-  ],
 ];
 
 export default videos;
