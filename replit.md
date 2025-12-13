@@ -2,55 +2,73 @@
 
 ## Overview
 
-A React-based vertical video gallery application that displays and allows users to browse a collection of video content. The application features a modern, dark-themed UI with video categorization and download capabilities. Built with Vite for fast development and React for the frontend interface.
+A React-based vertical video gallery application featuring a cutting-edge dark UI with glassmorphism effects, animated category navigation, and immersive video browsing. Built with Vite for fast development and React 18 for the frontend.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Design style: Modern startup aesthetic with dark theme, glassmorphism, gradient accents.
+
+## Recent Changes
+
+- **Dec 2024**: Complete UI/UX redesign with glassmorphic dark theme
+- **Dec 2024**: Added email newsletter signup form in hero section
+- **Dec 2024**: Implemented pagination (12 videos per page)
+- **Dec 2024**: Added defensive Terms of Service and Privacy Policy pages
+- **Dec 2024**: Fixed React 18 compatibility (createRoot API)
+- **Dec 2024**: Fixed video data structure (removed nested array)
 
 ## System Architecture
 
 ### Frontend Architecture
-- **Framework**: React 18 with JSX (not TypeScript, despite tsconfig presence)
-- **Build Tool**: Vite 5 for fast HMR and optimized builds
-- **Styling**: Tailwind CSS loaded via CDN, with custom CSS for scrollbar hiding and animations
-- **Animation**: Framer Motion for UI animations
-- **Icons**: Lucide React for icon components
-- **Font**: Inter font family from Google Fonts
+- **Framework**: React 18 with JSX
+- **Build Tool**: Vite 5 (port 5000, strictPort enabled)
+- **Styling**: Tailwind CSS via CDN, custom glassmorphic styles
+- **Animation**: Framer Motion for micro-interactions and page transitions
+- **Icons**: Lucide React
+- **Font**: Inter from Google Fonts
 
-### Backend Architecture
-- **Server**: Express.js server (`server.js`) for production serving
-- **API Endpoint**: Single `/api/download` endpoint that proxies video downloads
-- **Static Serving**: Serves built React app from `/build` directory
-- **Port**: Runs on port 3001 (or PORT env variable)
+### Key Components (src/App.jsx)
+- `VideoCard` - Glassmorphic video card with play/pause, download
+- `CategoryPill` - Animated filter button with spring physics
+- `EmailSignup` - Newsletter form with validation
+- `Pagination` - Page navigation with numbered buttons
+- `TermsOfService` - Defensive legal page
+- `PrivacyPolicy` - Defensive legal page
 
 ### Data Structure
-- Videos are stored as a static array in `src/videos.js`
-- Each video object contains: id, title, description, filename, src path, and category
-- Video files are expected to be in the public directory (served at root)
+- Videos stored in `src/videos.js` as flat array (66 videos)
+- Each video: id, title, description, filename, src, category
 
-### Development vs Production
-- **Development**: `npm run dev` uses Vite dev server on port 5000
-- **Production**: `npm run server` serves static build with Express
+### Navigation
+- State-based routing via `currentView` state
+- Views: "gallery", "terms", "privacy"
 
 ## External Dependencies
 
 ### Frontend Libraries
-- **react / react-dom**: Core UI framework
-- **framer-motion**: Animation library for smooth transitions
-- **lucide-react**: Icon library
-- **axios**: HTTP client (available but may not be actively used)
+- react / react-dom (18.x)
+- framer-motion - Animation library
+- lucide-react - Icons
+- axios - HTTP client (available)
 
-### Backend Libraries
-- **express**: Web server framework
-- **cors**: Cross-origin resource sharing middleware
-- **node-fetch**: Fetch API for Node.js (used for video download proxy)
+### Backend Libraries (for future use)
+- express - Web server
+- cors - CORS middleware
+- node-fetch - Fetch API
 
-### Storage
-- **@replit/object-storage**: Replit's object storage SDK (available for future file storage needs)
-- **canvas**: Node canvas library (available, possibly for thumbnail generation)
+### Available Integrations
+- SendGrid or Resend for email newsletter (not yet connected)
+- @replit/object-storage (available)
 
-### Build Tools
-- **vite**: Frontend build tool and dev server
-- **@vitejs/plugin-react**: React plugin for Vite
-- **typescript**: Available but project currently uses JSX
+## Development
+
+- Run: `npm run dev` (Vite dev server on port 5000)
+- Build: `npm run build`
+- The workflow "Start application" runs `npm run dev`
+
+## Notes
+
+- Video files need to be added to `public/` folder to display previews
+- Email signup is frontend-only; connect to email service for production
+- Consider installing Tailwind properly for production builds
