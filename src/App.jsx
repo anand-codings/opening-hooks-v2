@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, Play, Pause, Sparkles, Zap, TrendingUp, Mail, ChevronLeft, ChevronRight, ArrowLeft, Shield, Lock, Eye, Share2, ExternalLink } from "lucide-react";
+import { Download, Play, Pause, Sparkles, Zap, TrendingUp, Mail, ChevronLeft, ChevronRight, ArrowLeft, Shield, Lock, Eye, Share2, ExternalLink, Settings } from "lucide-react";
 import videos from "./videos.js";
+import { useAuth } from "./hooks/useAuth";
+import AdminPanel from "./components/AdminPanel";
 
 const VIDEOS_PER_PAGE = 12;
 
@@ -615,6 +617,7 @@ export default function Component() {
   const [currentPage, setCurrentPage] = useState(1);
   const [currentView, setCurrentView] = useState("gallery");
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const { user, isAdmin, isLoading: authLoading } = useAuth();
   
   const categories = ["All", ...new Set(videos.map((video) => video.category))];
 
@@ -643,6 +646,8 @@ export default function Component() {
         setCurrentView("terms");
       } else if (hash === '#/privacy') {
         setCurrentView("privacy");
+      } else if (hash === '#/admin') {
+        setCurrentView("admin");
       } else {
         setCurrentView("gallery");
         setSelectedVideo(null);
@@ -693,6 +698,27 @@ export default function Component() {
     return <PrivacyPolicy onBack={handleBack} />;
   }
 
+  if (currentView === "admin") {
+    if (!isAdmin) {
+      return (
+        <div className="min-h-screen bg-[#0a0a0f] text-white flex items-center justify-center">
+          <div className="text-center">
+            <Lock className="w-16 h-16 text-violet-500 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold mb-4">Admin Access Required</h1>
+            <p className="text-gray-400 mb-6">Please log in with an admin account to access this page.</p>
+            <a
+              href="/api/login"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 font-semibold"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      );
+    }
+    return <AdminPanel user={user} onBack={handleBack} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white overflow-x-hidden">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -703,6 +729,21 @@ export default function Component() {
 
       <div className="relative">
         <header className="relative pt-16 pb-12 px-6">
+          {isAdmin && (
+            <div className="absolute top-4 right-6">
+              <motion.button
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => window.location.hash = '/admin'}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-sm font-medium shadow-lg shadow-violet-500/25"
+              >
+                <Settings className="w-4 h-4" />
+                Admin Panel
+              </motion.button>
+            </div>
+          )}
           <div className="max-w-7xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
