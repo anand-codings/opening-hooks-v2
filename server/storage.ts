@@ -7,12 +7,21 @@ import {
   type InsertVideo,
 } from "../shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, like, sql, count } from "drizzle-orm";
+
+export interface PaginatedVideos {
+  videos: Video[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
   getAllVideos(): Promise<Video[]>;
+  getVideosPaginated(page: number, limit: number, category?: string): Promise<PaginatedVideos>;
   getVideo(id: number): Promise<Video | undefined>;
   createVideo(video: InsertVideo): Promise<Video>;
   updateVideo(id: number, video: Partial<InsertVideo>): Promise<Video | undefined>;
@@ -42,6 +51,34 @@ export class DatabaseStorage implements IStorage {
 
   async getAllVideos(): Promise<Video[]> {
     return await db.select().from(videos).orderBy(desc(videos.createdAt));
+  }
+
+  async getVideosPaginated(page: number, limit: number, category?: string): Promise<PaginatedVideos> {
+    const offset = (page - 1) * limit;
+    
+    let query = db.select().from(videos);
+    let countQuery = db.select({ count: count() }).from(videos);
+    
+    if (category && category !== 'All') {
+      query = query.where(eq(videos.category, category)) as typeof query;
+      countQuery = countQuery.where(eq(videos.category, category)) as typeof countQuery;
+    }
+    
+    const [totalResult] = await countQuery;
+    const total = Number(totalResult.count);
+    
+    const videoResults = await query
+      .orderBy(desc(videos.createdAt))
+      .limit(limit)
+      .offset(offset);
+    
+    return {
+      videos: videoResults,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async getVideo(id: number): Promise<Video | undefined> {

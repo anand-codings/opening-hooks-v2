@@ -620,29 +620,28 @@ export default function Component() {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   
-  const { data: dbVideos, isLoading: videosLoading } = useQuery({
-    queryKey: ["/api/videos"],
+  const { data: paginatedData, isLoading: videosLoading } = useQuery({
+    queryKey: ["/api/videos", currentPage, selectedCategory],
     queryFn: async () => {
-      const res = await fetch("/api/videos");
-      if (!res.ok) return [];
+      const params = new URLSearchParams({
+        page: currentPage.toString(),
+        limit: VIDEOS_PER_PAGE.toString(),
+        ...(selectedCategory !== "All" && { category: selectedCategory })
+      });
+      const res = await fetch(`/api/videos?${params}`);
+      if (!res.ok) return { videos: [], total: 0, totalPages: 0 };
       return res.json();
     },
     staleTime: 30000,
+    keepPreviousData: true,
   });
 
-  const videos = dbVideos?.length > 0 ? dbVideos : staticVideos;
-  const categories = ["All", ...new Set(videos.map((video) => video.category))];
-
-  const filteredVideos =
-    selectedCategory === "All"
-      ? videos
-      : videos.filter((video) => video.category === selectedCategory);
-
-  const totalPages = Math.ceil(filteredVideos.length / VIDEOS_PER_PAGE);
-  const paginatedVideos = filteredVideos.slice(
-    (currentPage - 1) * VIDEOS_PER_PAGE,
-    currentPage * VIDEOS_PER_PAGE
-  );
+  const videos = paginatedData?.videos?.length > 0 ? paginatedData.videos : staticVideos;
+  const totalPages = paginatedData?.totalPages || Math.ceil(staticVideos.length / VIDEOS_PER_PAGE);
+  const totalVideos = paginatedData?.total || staticVideos.length;
+  const paginatedVideos = videos;
+  
+  const categories = ["All", "Entertainment", "Sports", "Fails", "Animals", "Stunts", "Extreme Sports", "Comedy", "Amazing", "Viral"];
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -784,7 +783,7 @@ export default function Component() {
               <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-yellow-500" />
-                  <span>{videos.length} Videos</span>
+                  <span>{totalVideos} Videos</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-green-500" />
@@ -817,7 +816,7 @@ export default function Component() {
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-8">
               <p className="text-gray-500">
-                Showing {paginatedVideos.length} of {filteredVideos.length} videos
+                Showing {paginatedVideos.length} of {totalVideos} videos
               </p>
               {totalPages > 0 && (
                 <p className="text-gray-500">
@@ -841,7 +840,7 @@ export default function Component() {
               </motion.div>
             </AnimatePresence>
 
-            {filteredVideos.length === 0 && (
+            {paginatedVideos.length === 0 && !videosLoading && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

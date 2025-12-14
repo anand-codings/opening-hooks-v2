@@ -46,11 +46,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Public API - Get all videos
+  // Public API - Get all videos (paginated)
   app.get('/api/videos', async (req, res) => {
     try {
-      const videos = await storage.getAllVideos();
-      res.json(videos);
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 12;
+      const category = req.query.category as string;
+      
+      const result = await storage.getVideosPaginated(page, limit, category);
+      res.json(result);
     } catch (error) {
       console.error("Error fetching videos:", error);
       res.status(500).json({ message: "Failed to fetch videos" });
