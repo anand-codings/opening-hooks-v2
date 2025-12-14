@@ -24,11 +24,12 @@ const VideoCard = ({ video, index, onVideoClick }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
     if (videoRef.current) observer.observe(videoRef.current);
     return () => {
@@ -43,6 +44,13 @@ const VideoCard = ({ video, index, onVideoClick }) => {
       videoRef.current.pause();
     }
   }, [isVisible, isPlaying]);
+
+  const handleVideoLoad = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0.5;
+      setThumbnailLoaded(true);
+    }
+  };
 
   const handleDownload = (e) => {
     e.stopPropagation();
@@ -75,19 +83,21 @@ const VideoCard = ({ video, index, onVideoClick }) => {
         <div className="absolute inset-0 rounded-[20px] bg-gradient-to-br from-purple-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
-        <div className="aspect-[9/16] relative overflow-hidden bg-gray-100">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-purple-800/20" />
+        <div className="aspect-[9/16] relative overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50">
+          {!thumbnailLoaded && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-8 h-8 border-2 border-purple-300 border-t-purple-600 rounded-full animate-spin"></div>
+            </div>
+          )}
           <video
             ref={videoRef}
             src={video.src}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover transition-opacity duration-300 ${thumbnailLoaded ? 'opacity-100' : 'opacity-0'}`}
             muted
             loop
             playsInline
             preload="metadata"
-            onLoadedMetadata={(e) => {
-              e.target.currentTime = 0.5;
-            }}
+            onLoadedData={handleVideoLoad}
           />
           
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -161,8 +171,18 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
-  const relatedVideos = videos
-    .filter(v => v.category === video.category && v.id !== video.id)
+  const { data: relatedData } = useQuery({
+    queryKey: ["/api/videos", "related", video.category],
+    queryFn: async () => {
+      const res = await fetch(`/api/videos?category=${encodeURIComponent(video.category)}&limit=5`);
+      if (!res.ok) return { videos: [] };
+      return res.json();
+    },
+    staleTime: 30000,
+  });
+
+  const relatedVideos = (relatedData?.videos || [])
+    .filter(v => v.id !== video.id)
     .slice(0, 4);
 
   useEffect(() => {
