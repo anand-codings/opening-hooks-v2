@@ -57,8 +57,11 @@ const VideoCard = ({ video, index, onVideoClick }) => {
   const handleVideoLoad = () => {
     if (videoRef.current) {
       videoRef.current.currentTime = 0.5;
-      setThumbnailLoaded(true);
     }
+  };
+
+  const handleSeeked = () => {
+    setThumbnailLoaded(true);
   };
 
   const handleVideoError = () => {
@@ -111,8 +114,9 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             playsInline
             webkit-playsinline="true"
             x5-playsinline="true"
-            preload="metadata"
-            onLoadedMetadata={handleVideoLoad}
+            preload="auto"
+            onLoadedData={handleVideoLoad}
+            onSeeked={handleSeeked}
             onError={handleVideoError}
           />
           
