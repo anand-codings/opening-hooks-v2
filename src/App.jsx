@@ -109,6 +109,8 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             muted
             loop
             playsInline
+            webkit-playsinline="true"
+            x5-playsinline="true"
             preload="metadata"
             onLoadedMetadata={handleVideoLoad}
             onError={handleVideoError}
@@ -200,7 +202,7 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
     .slice(0, 4);
 
   useEffect(() => {
-    document.title = `${video.title} | Vertical Video Gallery`;
+    document.title = `${video.title} | Opening Hooks`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [video]);
 
@@ -270,6 +272,8 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
                 className="w-full h-full object-cover"
                 loop
                 playsInline
+                webkit-playsinline="true"
+                x5-playsinline="true"
                 onClick={handlePlayPause}
               />
               
@@ -814,11 +818,11 @@ export default function Component() {
               
               <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
                 <span className="text-gray-900">
-                  Vertical
+                  Opening
                 </span>
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600">
-                  Video Gallery
+                  Hooks
                 </span>
               </h1>
               

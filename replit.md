@@ -1,4 +1,4 @@
-# Vertical Video Gallery
+# Opening Hooks
 
 ## Overview
 
