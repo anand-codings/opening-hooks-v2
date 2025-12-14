@@ -7,14 +7,16 @@ A React-based vertical video gallery application featuring a cutting-edge dark U
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Design style: Modern startup aesthetic with dark theme, glassmorphism, gradient accents.
+Design style: Syllaby.io brand - navy #0C1121 background, teal #2DD4BF primary, cyan #5EEAD4 accent, coral #FF7E5F CTAs, solid navy cards #111827, 20px rounded corners.
 
 ## Recent Changes
 
+- **Dec 2024**: Rebranded to Syllaby.io color palette (teal/cyan/coral)
+- **Dec 2024**: Updated typography (DM Sans headings, Inter body)
+- **Dec 2024**: Replaced glassmorphism with solid navy cards (#111827)
 - **Dec 2024**: Added admin panel with Replit Auth integration
 - **Dec 2024**: Database-backed video storage with PostgreSQL/Drizzle
 - **Dec 2024**: Video CRUD operations (add, edit, delete)
-- **Dec 2024**: Complete UI/UX redesign with glassmorphic dark theme
 - **Dec 2024**: Email newsletter signup form in hero section
 - **Dec 2024**: Pagination (12 videos per page)
 - **Dec 2024**: Defensive Terms of Service and Privacy Policy pages
