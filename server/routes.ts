@@ -2,9 +2,36 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
+import { Client } from "@replit/object-storage";
+
+const objectStorageClient = new Client();
 
 export async function registerRoutes(app: Express): Promise<Server> {
   await setupAuth(app);
+
+  // Serve videos from Object Storage
+  app.get('/videos/:filename', async (req, res) => {
+    try {
+      const filename = decodeURIComponent(req.params.filename);
+      const result = await objectStorageClient.downloadAsBytes(filename);
+      
+      if (!result.ok || !result.value) {
+        return res.status(404).json({ error: "Video not found" });
+      }
+      
+      res.set({
+        'Content-Type': 'video/mp4',
+        'Cache-Control': 'public, max-age=86400',
+        'Accept-Ranges': 'bytes',
+      });
+      
+      const buffer = Array.isArray(result.value) ? result.value[0] : result.value;
+      res.send(buffer);
+    } catch (error) {
+      console.error("Error serving video:", error);
+      res.status(500).json({ error: "Failed to serve video" });
+    }
+  });
 
   // Get current user
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
