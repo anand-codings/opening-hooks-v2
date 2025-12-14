@@ -85,10 +85,10 @@ const AdminPanel = ({ user, onBack }) => {
   });
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="min-h-screen bg-[#0C1121] text-white">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[150px] animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
       </div>
 
       <div className="relative">
@@ -104,7 +104,7 @@ const AdminPanel = ({ user, onBack }) => {
               </button>
               <div className="h-6 w-px bg-white/20" />
               <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-violet-400" />
+                <Settings className="w-5 h-5 text-teal-400" />
                 <span className="font-bold text-lg">Admin Panel</span>
               </div>
             </div>
@@ -144,7 +144,7 @@ const AdminPanel = ({ user, onBack }) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setIsAddingVideo(true)}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 font-semibold text-sm shadow-lg shadow-violet-500/25"
+              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-[#FF7E5F] hover:to-[#FF9A7F] font-semibold text-sm text-[#0C1121] hover:text-white shadow-lg shadow-teal-400/25 transition-all"
             >
               <Plus className="w-5 h-5" />
               Add New Video
@@ -159,7 +159,7 @@ const AdminPanel = ({ user, onBack }) => {
                 placeholder="Search videos..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+                className="w-full pl-12 pr-4 py-3 rounded-xl bg-[#111827] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
               />
             </div>
             <div className="relative">
@@ -167,7 +167,7 @@ const AdminPanel = ({ user, onBack }) => {
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="pl-12 pr-8 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-violet-500 transition-colors appearance-none cursor-pointer"
+                className="pl-12 pr-8 py-3 rounded-xl bg-[#111827] border border-white/10 text-white focus:outline-none focus:border-teal-400 transition-colors appearance-none cursor-pointer"
               >
                 {categories.map(cat => (
                   <option key={cat} value={cat} className="bg-gray-900">{cat}</option>
@@ -181,11 +181,11 @@ const AdminPanel = ({ user, onBack }) => {
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full"
+                className="w-8 h-8 border-2 border-teal-400 border-t-transparent rounded-full"
               />
             </div>
           ) : (
-            <div className="bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+            <div className="bg-[#111827] rounded-[20px] border border-white/10 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
@@ -213,14 +213,14 @@ const AdminPanel = ({ user, onBack }) => {
                         >
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center">
-                                <Video className="w-5 h-5 text-white" />
+                              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-400 to-cyan-400 flex items-center justify-center">
+                                <Video className="w-5 h-5 text-[#0C1121]" />
                               </div>
                               <span className="font-medium">{video.title}</span>
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-violet-500/20 to-pink-500/20 border border-violet-500/30">
+                            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-teal-400/20 to-cyan-400/20 border border-teal-400/30">
                               {video.category}
                             </span>
                           </td>
@@ -301,7 +301,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#12121a] rounded-2xl border border-white/10 overflow-hidden"
+        className="w-full max-w-lg bg-[#111827] rounded-[20px] border border-white/10 overflow-hidden"
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
           <h2 className="text-lg font-bold">
@@ -322,7 +322,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
               placeholder="Enter video title"
               required
             />
@@ -333,7 +333,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-violet-500 transition-colors appearance-none cursor-pointer"
+              className="w-full px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white focus:outline-none focus:border-teal-400 transition-colors appearance-none cursor-pointer"
             >
               {categories.map(cat => (
                 <option key={cat} value={cat} className="bg-gray-900">{cat}</option>
@@ -347,7 +347,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={3}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors resize-none"
               placeholder="Enter video description"
             />
           </div>
@@ -358,7 +358,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
               type="url"
               value={formData.src}
               onChange={(e) => setFormData({ ...formData, src: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
               placeholder="https://example.com/video.mp4"
             />
           </div>
@@ -369,7 +369,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
               type="text"
               value={formData.filename}
               onChange={(e) => setFormData({ ...formData, filename: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
               placeholder="video.mp4"
             />
           </div>
@@ -384,7 +384,7 @@ const VideoEditModal = ({ video, categories, onSave, onClose }) => {
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 font-medium shadow-lg shadow-violet-500/25 transition-all flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-[#FF7E5F] hover:to-[#FF9A7F] font-medium text-[#0C1121] hover:text-white shadow-lg shadow-teal-400/25 transition-all flex items-center justify-center gap-2"
             >
               <Save className="w-4 h-4" />
               Save

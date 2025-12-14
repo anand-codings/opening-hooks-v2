@@ -71,12 +71,12 @@ const VideoCard = ({ video, index, onVideoClick }) => {
       className="group relative cursor-pointer"
       onClick={() => onVideoClick(video)}
     >
-      <div className="relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/5 border border-white/10 transition-transform duration-300 group-hover:scale-[1.02] group-hover:border-violet-500/30">
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="relative rounded-[20px] overflow-hidden bg-[#111827] border border-white/10 transition-transform duration-300 group-hover:scale-[1.02] group-hover:border-teal-400/30">
+        <div className="absolute inset-0 rounded-[20px] bg-gradient-to-br from-teal-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
+        <div className="absolute inset-0 bg-gradient-to-br from-teal-400/10 via-transparent to-cyan-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
         <div className="aspect-[9/16] relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-900/30 to-pink-900/30" />
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-900/30 to-cyan-900/30" />
           <video
             ref={videoRef}
             src={video.src}
@@ -104,7 +104,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.05 + 0.2 }}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-lg"
+              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-teal-400 to-cyan-400 text-[#0C1121] shadow-lg"
             >
               {video.category}
             </motion.span>
@@ -119,7 +119,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
         </div>
 
         <div className="p-5 relative">
-          <h3 className="font-bold text-lg text-white mb-2 line-clamp-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-pink-400 transition-all duration-300">
+          <h3 className="font-bold text-lg text-white mb-2 line-clamp-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-teal-400 group-hover:to-cyan-400 transition-all duration-300">
             {video.title}
           </h3>
           <p className="text-sm text-gray-400 line-clamp-2 mb-4">
@@ -131,7 +131,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             whileTap={{ scale: 0.98 }}
             onClick={handleDownload}
             disabled={!video.src || isDownloading}
-            className="w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white shadow-lg shadow-violet-500/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+            className="w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-[#FF7E5F] hover:to-[#FF9A7F] text-[#0C1121] hover:text-white shadow-lg shadow-teal-400/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
           >
             {isDownloading ? (
               <motion.div
@@ -199,10 +199,10 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="min-h-screen bg-[#0C1121] text-white">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[150px] animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 py-8">
@@ -224,8 +224,8 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="relative aspect-[9/16] max-w-md mx-auto rounded-3xl overflow-hidden backdrop-blur-xl bg-white/5 border border-white/10">
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-900/30 to-pink-900/30" />
+            <div className="relative aspect-[9/16] max-w-md mx-auto rounded-[20px] overflow-hidden bg-[#111827] border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-br from-teal-900/30 to-cyan-900/30" />
               <video
                 ref={videoRef}
                 src={video.src}
@@ -256,11 +256,11 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="flex flex-col justify-center"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-500/20 to-pink-500/20 border border-violet-500/30 mb-6 w-fit">
-              <span className="text-sm font-medium text-violet-300">{video.category}</span>
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal-400/20 to-cyan-400/20 border border-teal-400/30 mb-6 w-fit">
+              <span className="text-sm font-medium text-teal-300">{video.category}</span>
             </span>
 
-            <h1 className="text-4xl md:text-5xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-white">
+            <h1 className="text-4xl md:text-5xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-teal-200 to-white">
               {video.title}
             </h1>
 
@@ -274,7 +274,7 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
                 whileTap={{ scale: 0.98 }}
                 onClick={handleDownload}
                 disabled={!video.src || isDownloading}
-                className="flex-1 min-w-[200px] py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white shadow-lg shadow-violet-500/25 disabled:opacity-50 transition-all"
+                className="flex-1 min-w-[200px] py-4 px-6 rounded-xl font-semibold flex items-center justify-center gap-2 bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-[#FF7E5F] hover:to-[#FF9A7F] text-[#0C1121] hover:text-white shadow-lg shadow-teal-400/25 disabled:opacity-50 transition-all"
               >
                 {isDownloading ? (
                   <motion.div
@@ -301,7 +301,7 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
               </motion.button>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <div className="p-6 rounded-[20px] bg-[#111827] border border-white/10">
               <h3 className="font-semibold text-white mb-3">Video Details</h3>
               <div className="space-y-2 text-sm text-gray-400">
                 <p><span className="text-gray-500">Category:</span> {video.category}</p>
@@ -354,7 +354,7 @@ const CategoryPill = ({ category, isSelected, onClick, index }) => (
     {isSelected && (
       <motion.div
         layoutId="activeCategory"
-        className="absolute inset-0 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full shadow-lg shadow-violet-500/30"
+        className="absolute inset-0 bg-gradient-to-r from-teal-400 to-cyan-400 rounded-full shadow-lg shadow-teal-400/30"
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
       />
     )}
@@ -381,11 +381,11 @@ const EmailSignup = () => {
       transition={{ delay: 0.3, duration: 0.6 }}
       className="max-w-xl mx-auto mt-10"
     >
-      <div className="relative p-6 rounded-2xl backdrop-blur-xl bg-white/5 border border-white/10">
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-violet-500/10 to-pink-500/10" />
+      <div className="relative p-6 rounded-[20px] bg-[#111827] border border-white/10">
+        <div className="absolute inset-0 rounded-[20px] bg-gradient-to-r from-teal-400/10 to-cyan-400/10" />
         <div className="relative">
           <div className="flex items-center gap-2 mb-3">
-            <Mail className="w-5 h-5 text-violet-400" />
+            <Mail className="w-5 h-5 text-teal-400" />
             <h3 className="font-semibold text-white">Get Exclusive Content</h3>
           </div>
           <p className="text-sm text-gray-400 mb-4">Subscribe to receive new videos and creator tips directly in your inbox.</p>
@@ -396,14 +396,14 @@ const EmailSignup = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+              className="flex-1 px-4 py-3 rounded-xl bg-[#0C1121] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
               required
             />
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               type="submit"
-              className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white shadow-lg shadow-violet-500/25 transition-all"
+              className="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-[#FF7E5F] hover:to-[#FF9A7F] text-[#0C1121] hover:text-white shadow-lg shadow-teal-400/25 transition-all"
             >
               Subscribe
             </motion.button>
@@ -468,8 +468,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
             onClick={() => onPageChange(page)}
             className={`w-11 h-11 rounded-xl font-semibold text-sm transition-all ${
               currentPage === page
-                ? "bg-gradient-to-r from-violet-600 to-pink-600 text-white shadow-lg shadow-violet-500/30"
-                : "bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10"
+                ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-[#0C1121] shadow-lg shadow-teal-400/30"
+                : "bg-[#111827] border border-white/10 text-gray-300 hover:bg-white/10"
             }`}
           >
             {page}
@@ -491,10 +491,10 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
 };
 
 const LegalPage = ({ title, icon: Icon, children, onBack }) => (
-  <div className="min-h-screen bg-[#0a0a0f] text-white">
+  <div className="min-h-screen bg-[#0C1121] text-white">
     <div className="fixed inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[150px] animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[150px] animate-pulse" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
     </div>
     
     <div className="relative max-w-4xl mx-auto px-6 py-16">
@@ -516,14 +516,14 @@ const LegalPage = ({ title, icon: Icon, children, onBack }) => (
         transition={{ duration: 0.6 }}
       >
         <div className="flex items-center gap-3 mb-8">
-          <div className="p-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600">
-            <Icon className="w-6 h-6 text-white" />
+          <div className="p-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400">
+            <Icon className="w-6 h-6 text-[#0C1121]" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white">{title}</h1>
         </div>
 
         <div className="prose prose-invert prose-lg max-w-none">
-          <div className="p-8 rounded-2xl backdrop-blur-xl bg-white/5 border border-white/10">
+          <div className="p-8 rounded-[20px] bg-[#111827] border border-white/10">
             {children}
           </div>
         </div>
@@ -713,14 +713,14 @@ export default function Component() {
   if (currentView === "admin") {
     if (!isAdmin) {
       return (
-        <div className="min-h-screen bg-[#0a0a0f] text-white flex items-center justify-center">
+        <div className="min-h-screen bg-[#0C1121] text-white flex items-center justify-center">
           <div className="text-center">
-            <Lock className="w-16 h-16 text-violet-500 mx-auto mb-4" />
+            <Lock className="w-16 h-16 text-teal-400 mx-auto mb-4" />
             <h1 className="text-2xl font-bold mb-4">Admin Access Required</h1>
             <p className="text-gray-400 mb-6">Please log in with an admin account to access this page.</p>
             <a
               href="/api/login"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 font-semibold text-[#0C1121]"
             >
               Login
             </a>
@@ -732,11 +732,11 @@ export default function Component() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#0C1121] text-white overflow-x-hidden">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-pink-600/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[200px]" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[150px] animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-400/20 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal-500/10 rounded-full blur-[200px]" />
       </div>
 
       <div className="relative">
@@ -749,7 +749,7 @@ export default function Component() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => window.location.hash = '/admin'}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-sm font-medium shadow-lg shadow-violet-500/25"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 text-[#0C1121] text-sm font-medium shadow-lg shadow-teal-400/25"
               >
                 <Settings className="w-4 h-4" />
                 Admin Panel
@@ -762,17 +762,17 @@ export default function Component() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-500/20 to-pink-500/20 border border-violet-500/30 mb-6">
-                <Sparkles className="w-4 h-4 text-violet-400" />
-                <span className="text-sm font-medium text-violet-300">Premium Collection</span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal-400/20 to-cyan-400/20 border border-teal-400/30 mb-6">
+                <Sparkles className="w-4 h-4 text-teal-400" />
+                <span className="text-sm font-medium text-teal-300">Premium Collection</span>
               </div>
               
               <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-white">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-teal-200 to-white">
                   Vertical
                 </span>
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-pink-400 to-violet-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400">
                   Video Gallery
                 </span>
               </h1>
@@ -797,7 +797,7 @@ export default function Component() {
           </div>
         </header>
 
-        <div className="sticky top-0 z-50 py-4 px-6 backdrop-blur-xl bg-[#0a0a0f]/80 border-b border-white/5">
+        <div className="sticky top-0 z-50 py-4 px-6 backdrop-blur-xl bg-[#0C1121]/80 border-b border-white/5">
           <div className="max-w-7xl mx-auto">
             <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
               {categories.map((category, index) => (
@@ -868,13 +868,13 @@ export default function Component() {
               <div className="flex items-center gap-6">
                 <button
                   onClick={handleTermsClick}
-                  className="text-gray-500 hover:text-violet-400 text-sm transition-colors"
+                  className="text-gray-500 hover:text-teal-400 text-sm transition-colors"
                 >
                   Terms of Service
                 </button>
                 <button
                   onClick={handlePrivacyClick}
-                  className="text-gray-500 hover:text-violet-400 text-sm transition-colors"
+                  className="text-gray-500 hover:text-teal-400 text-sm transition-colors"
                 >
                   Privacy Policy
                 </button>
