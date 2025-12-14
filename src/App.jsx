@@ -38,6 +38,15 @@ const VideoCard = ({ video, index, onVideoClick }) => {
   }, []);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!thumbnailLoaded) {
+        setThumbnailLoaded(true);
+      }
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [thumbnailLoaded]);
+
+  useEffect(() => {
     if (isVisible && videoRef.current && isPlaying) {
       videoRef.current.play().catch(() => {});
     } else if (videoRef.current) {
@@ -50,6 +59,10 @@ const VideoCard = ({ video, index, onVideoClick }) => {
       videoRef.current.currentTime = 0.5;
       setThumbnailLoaded(true);
     }
+  };
+
+  const handleVideoError = () => {
+    setThumbnailLoaded(true);
   };
 
   const handleDownload = (e) => {
@@ -97,7 +110,8 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             loop
             playsInline
             preload="metadata"
-            onLoadedData={handleVideoLoad}
+            onLoadedMetadata={handleVideoLoad}
+            onError={handleVideoError}
           />
           
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -671,12 +685,7 @@ export default function Component() {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#/video/')) {
-        const slug = hash.replace('#/video/', '');
-        const video = findVideoBySlug(slug, videos);
-        if (video) {
-          setSelectedVideo(video);
-          setCurrentView("video");
-        }
+        setCurrentView("video");
       } else if (hash === '#/terms') {
         setCurrentView("terms");
       } else if (hash === '#/privacy') {
@@ -692,7 +701,20 @@ export default function Component() {
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [videos]);
+  }, []);
+
+  useEffect(() => {
+    if (currentView === "video" && videos.length > 0) {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/video/')) {
+        const slug = hash.replace('#/video/', '');
+        const video = findVideoBySlug(slug, videos);
+        if (video) {
+          setSelectedVideo(video);
+        }
+      }
+    }
+  }, [currentView, videos]);
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
