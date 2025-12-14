@@ -75,7 +75,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
         <div className="absolute inset-0 rounded-[20px] bg-gradient-to-br from-purple-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
-        <div className="aspect-[9/16] relative overflow-hidden">
+        <div className="aspect-[9/16] relative overflow-hidden bg-gray-100">
           <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-purple-800/20" />
           <video
             ref={videoRef}
@@ -84,6 +84,10 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             muted
             loop
             playsInline
+            preload="metadata"
+            onLoadedMetadata={(e) => {
+              e.target.currentTime = 0.5;
+            }}
           />
           
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
