@@ -11,6 +11,9 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 
 ## Recent Changes
 
+- **Dec 2024**: Integrated Object Storage for 365 videos
+- **Dec 2024**: Added video indexing script to import videos from Object Storage to database
+- **Dec 2024**: Created /videos/:filename endpoint to serve videos from Object Storage
 - **Dec 2024**: Redesigned to Syllaby Light Theme (white/purple)
 - **Dec 2024**: Updated all components to light backgrounds with purple accents
 - **Dec 2024**: AdminPanel redesigned with white background and purple buttons
@@ -50,9 +53,12 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 - **Auth**: Replit Auth via OpenID Connect
 - **Database**: PostgreSQL with Drizzle ORM
 - **Session Store**: connect-pg-simple
+- **Video Storage**: Replit Object Storage (@replit/object-storage)
 
 ### Key Files
 - `server/` - Express backend with auth and API
+- `server/routes.ts` - API routes including video serving from Object Storage
+- `scripts/indexVideos.ts` - Script to index Object Storage videos into database
 - `shared/schema.ts` - Drizzle database schema
 - `src/App.jsx` - Main React app
 - `src/components/AdminPanel.jsx` - Admin dashboard
@@ -65,6 +71,7 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 - `videos` - Video metadata (title, description, category, src)
 
 ### API Routes
+- `GET /videos/:filename` - Serve video file from Object Storage (public)
 - `GET /api/videos` - List all videos (public)
 - `GET /api/auth/user` - Get current user (authenticated)
 - `POST /api/admin/videos` - Create video (admin)
@@ -91,4 +98,5 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 
 - Videos fetched from database API, falls back to videos.js if empty
 - Admin panel requires isAdmin = 'true' in users table
-- Video files in public/ folder for local playback
+- Video files stored in Replit Object Storage, served via /videos/:filename
+- To re-index videos from Object Storage, run: `npx tsx scripts/indexVideos.ts`

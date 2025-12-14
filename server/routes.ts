@@ -25,7 +25,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'Accept-Ranges': 'bytes',
       });
       
-      const buffer = Array.isArray(result.value) ? result.value[0] : result.value;
+      const data = Array.isArray(result.value) ? result.value[0] : result.value;
+      const buffer = Buffer.from(data);
       res.send(buffer);
     } catch (error) {
       console.error("Error serving video:", error);
