@@ -11,9 +11,10 @@ packages = ["ffmpeg"]
 language = "nodejs"
 
 [deployment]
-deploymentTarget = "static"
+deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
 publicDir = "dist"
+run = ["npm", "run", "start"]
 
 [[ports]]
 localPort = 3001
