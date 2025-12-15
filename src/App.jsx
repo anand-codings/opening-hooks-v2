@@ -137,6 +137,60 @@ const VideoCard = ({ video, index, onVideoClick }) => {
   );
 };
 
+const SmallVideoCard = ({ video, index, onVideoClick }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const thumbnailSrc = video.thumbnailUrl || null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
+      className="group cursor-pointer"
+      onClick={() => onVideoClick(video)}
+    >
+      <div className="relative rounded-xl overflow-hidden bg-white border border-gray-200 shadow-md transition-all duration-200 group-hover:shadow-lg group-hover:border-purple-300">
+        <div className="aspect-[9/16] relative overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50">
+          {!imageLoaded && !imageError && thumbnailSrc && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-5 h-5 border-2 border-purple-300 border-t-purple-600 rounded-full animate-spin"></div>
+            </div>
+          )}
+          
+          {thumbnailSrc && !imageError ? (
+            <img
+              src={thumbnailSrc}
+              alt={video.title}
+              className={`w-full h-full object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-200 to-purple-100">
+              <Play className="w-8 h-8 text-purple-400" />
+            </div>
+          )}
+          
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          
+          <div className="absolute inset-0 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity">
+            <div className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white">
+              <Play className="w-4 h-4 ml-0.5" />
+            </div>
+          </div>
+
+          <div className="absolute bottom-2 left-2 right-2">
+            <h3 className="font-semibold text-xs text-white line-clamp-2 drop-shadow-lg">
+              {video.title}
+            </h3>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -145,7 +199,7 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
   const { data: relatedData } = useQuery({
     queryKey: ["/api/videos", "related", video.category],
     queryFn: async () => {
-      const res = await fetch(`/api/videos?category=${encodeURIComponent(video.category)}&limit=5`);
+      const res = await fetch(`/api/videos?category=${encodeURIComponent(video.category)}&limit=13`);
       if (!res.ok) return { videos: [] };
       return res.json();
     },
@@ -154,7 +208,7 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
 
   const relatedVideos = (relatedData?.videos || [])
     .filter(v => v.id !== video.id)
-    .slice(0, 4);
+    .slice(0, 12);
 
   useEffect(() => {
     document.title = `${video.title} | Opening Hooks`;
@@ -316,10 +370,10 @@ const VideoDetailPage = ({ video, onBack, onVideoClick }) => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-20"
           >
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">More in {video.category}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">More in {video.category}</h2>
+            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
               {relatedVideos.map((relatedVideo, index) => (
-                <VideoCard
+                <SmallVideoCard
                   key={relatedVideo.id}
                   video={relatedVideo}
                   index={index}
