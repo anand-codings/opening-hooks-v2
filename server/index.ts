@@ -18,7 +18,12 @@ app.use(express.json());
   if (process.env.NODE_ENV === "production") {
     const distPath = path.join(__dirname, "../dist");
     app.use(express.static(distPath));
-    app.get("*", (req, res) => {
+    // Catch-all for SPA routing, but exclude API and media routes
+    app.get("*", (req, res, next) => {
+      // Skip if it's an API, thumbnail, or video route (these are handled by registerRoutes)
+      if (req.path.startsWith('/api') || req.path.startsWith('/thumbnails') || req.path.startsWith('/videos')) {
+        return next();
+      }
       res.sendFile(path.join(distPath, "index.html"));
     });
   }
