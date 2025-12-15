@@ -39,6 +39,7 @@ export const videos = pgTable("videos", {
   description: text("description"),
   filename: varchar("filename", { length: 255 }),
   src: varchar("src", { length: 1024 }),
+  thumbnailUrl: varchar("thumbnail_url", { length: 1024 }),
   category: varchar("category", { length: 100 }).notNull(),
   relatedVideoIds: jsonb("related_video_ids").default([]),
   createdAt: timestamp("created_at").defaultNow(),
