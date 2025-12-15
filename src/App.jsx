@@ -56,12 +56,22 @@ const VideoCard = ({ video, index, onVideoClick }) => {
 
   const handleVideoLoad = () => {
     if (videoRef.current) {
-      videoRef.current.currentTime = 0.5;
+      try {
+        videoRef.current.currentTime = 0.5;
+      } catch (e) {
+        setThumbnailLoaded(true);
+      }
     }
   };
 
   const handleSeeked = () => {
     setThumbnailLoaded(true);
+  };
+
+  const handleCanPlay = () => {
+    if (!thumbnailLoaded) {
+      setThumbnailLoaded(true);
+    }
   };
 
   const handleVideoError = () => {
@@ -117,6 +127,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
             preload="auto"
             onLoadedData={handleVideoLoad}
             onSeeked={handleSeeked}
+            onCanPlay={handleCanPlay}
             onError={handleVideoError}
           />
           

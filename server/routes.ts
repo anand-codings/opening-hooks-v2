@@ -9,7 +9,7 @@ const objectStorageClient = new Client();
 export async function registerRoutes(app: Express): Promise<Server> {
   await setupAuth(app);
 
-  // Serve videos from Object Storage
+  // Serve videos from Object Storage with range request support
   app.get('/videos/:filename', async (req, res) => {
     try {
       const filename = decodeURIComponent(req.params.filename);
@@ -19,15 +19,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Video not found" });
       }
       
-      res.set({
-        'Content-Type': 'video/mp4',
-        'Cache-Control': 'public, max-age=86400',
-        'Accept-Ranges': 'bytes',
-      });
-      
       const data = Array.isArray(result.value) ? result.value[0] : result.value;
       const buffer = Buffer.from(data);
-      res.send(buffer);
+      const fileSize = buffer.length;
+      
+      const range = req.headers.range;
+      
+      if (range) {
+        const parts = range.replace(/bytes=/, "").split("-");
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+        const chunkSize = end - start + 1;
+        
+        res.status(206);
+        res.set({
+          'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': chunkSize,
+          'Content-Type': 'video/mp4',
+          'Cache-Control': 'public, max-age=86400',
+        });
+        
+        res.send(buffer.slice(start, end + 1));
+      } else {
+        res.set({
+          'Content-Type': 'video/mp4',
+          'Content-Length': fileSize,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': 'public, max-age=86400',
+        });
+        res.send(buffer);
+      }
     } catch (error) {
       console.error("Error serving video:", error);
       res.status(500).json({ error: "Failed to serve video" });
