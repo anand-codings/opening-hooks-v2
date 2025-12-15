@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 import { Client } from "@replit/object-storage";
+import { generateVideoDescription, generateVideoUseCases, improveVideoTitle } from "./aiService";
 
 const objectStorageClient = new Client();
 
@@ -158,6 +159,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting video:", error);
       res.status(500).json({ message: "Failed to delete video" });
+    }
+  });
+
+  // AI API - Generate description
+  app.post('/api/admin/ai/generate-description', isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { title, category } = req.body;
+      if (!title || !category) {
+        return res.status(400).json({ message: "Title and category are required" });
+      }
+      const description = await generateVideoDescription(title, category);
+      res.json({ description });
+    } catch (error) {
+      console.error("Error generating description:", error);
+      res.status(500).json({ message: "Failed to generate description" });
+    }
+  });
+
+  // AI API - Generate use cases
+  app.post('/api/admin/ai/generate-use-cases', isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { title, description, category } = req.body;
+      if (!title || !category) {
+        return res.status(400).json({ message: "Title and category are required" });
+      }
+      const useCases = await generateVideoUseCases(title, description || "", category);
+      res.json(useCases);
+    } catch (error) {
+      console.error("Error generating use cases:", error);
+      res.status(500).json({ message: "Failed to generate use cases" });
+    }
+  });
+
+  // AI API - Improve title
+  app.post('/api/admin/ai/improve-title', isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { title, category } = req.body;
+      if (!title || !category) {
+        return res.status(400).json({ message: "Title and category are required" });
+      }
+      const suggestions = await improveVideoTitle(title, category);
+      res.json({ suggestions });
+    } catch (error) {
+      console.error("Error improving title:", error);
+      res.status(500).json({ message: "Failed to improve title" });
     }
   });
 
