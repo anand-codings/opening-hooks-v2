@@ -699,6 +699,12 @@ export default function Component() {
       const hash = window.location.hash;
       if (hash.startsWith('#/video/')) {
         setCurrentView("video");
+        const slug = hash.replace('#/video/', '');
+        const allVideos = paginatedData?.videos?.length > 0 ? paginatedData.videos : staticVideos;
+        const video = findVideoBySlug(slug, allVideos);
+        if (video) {
+          setSelectedVideo(video);
+        }
       } else if (hash === '#/terms') {
         setCurrentView("terms");
       } else if (hash === '#/privacy') {
@@ -714,7 +720,7 @@ export default function Component() {
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [paginatedData]);
 
   useEffect(() => {
     if (currentView === "video" && videos.length > 0) {
@@ -740,6 +746,7 @@ export default function Component() {
   };
 
   const handleVideoClick = (video) => {
+    setSelectedVideo(video);
     const slug = generateSlug(video.title);
     window.location.hash = `/video/${slug}`;
   };
