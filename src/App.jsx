@@ -799,21 +799,38 @@ export default function Component() {
 
       <div className="relative">
         <header className="relative pt-16 pb-12 px-6">
-          {isAdmin && (
-            <div className="absolute top-4 right-6">
-              <motion.button
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.hash = '/admin'}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-purple-500 text-white text-sm font-medium shadow-lg shadow-purple-500/25"
+          <div className="absolute top-4 right-6 flex items-center gap-3">
+            {user ? (
+              <>
+                {isAdmin && (
+                  <motion.button
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => window.location.hash = '/admin'}
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-purple-500 text-white text-sm font-medium shadow-lg shadow-purple-500/25"
+                  >
+                    <Settings className="w-4 h-4" />
+                    Admin Panel
+                  </motion.button>
+                )}
+                <a
+                  href="/api/logout"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 border border-gray-200 hover:bg-gray-200 text-gray-700 text-sm font-medium transition-colors"
+                >
+                  Logout
+                </a>
+              </>
+            ) : (
+              <a
+                href="/api/login"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-purple-500 text-white text-sm font-medium shadow-lg shadow-purple-500/25 hover:from-purple-700 hover:to-purple-600 transition-all"
               >
-                <Settings className="w-4 h-4" />
-                Admin Panel
-              </motion.button>
-            </div>
-          )}
+                Login
+              </a>
+            )}
+          </div>
           <div className="max-w-7xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
