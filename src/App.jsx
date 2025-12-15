@@ -669,6 +669,7 @@ export default function Component() {
   const [currentPage, setCurrentPage] = useState(1);
   const [currentView, setCurrentView] = useState("gallery");
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const skipHashChangeRef = useRef(false);
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   
   const { data: paginatedData, isLoading: videosLoading } = useQuery({
@@ -696,6 +697,12 @@ export default function Component() {
 
   useEffect(() => {
     const handleHashChange = () => {
+      // Skip if we're doing programmatic navigation (video already set)
+      if (skipHashChangeRef.current) {
+        skipHashChangeRef.current = false;
+        return;
+      }
+      
       const hash = window.location.hash;
       if (hash.startsWith('#/video/')) {
         setCurrentView("video");
@@ -747,6 +754,8 @@ export default function Component() {
 
   const handleVideoClick = (video) => {
     setSelectedVideo(video);
+    setCurrentView("video");
+    skipHashChangeRef.current = true;
     const slug = generateSlug(video.title);
     window.location.hash = `/video/${slug}`;
   };
