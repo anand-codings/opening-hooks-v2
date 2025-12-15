@@ -11,6 +11,9 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 
 ## Recent Changes
 
+- **Dec 2024**: Enhanced AdminPanel with AI-powered tools (generate descriptions, use cases, hooks)
+- **Dec 2024**: Added OpenAI integration for content generation (Replit AI Integrations)
+- **Dec 2024**: Created SmallVideoCard component for compact related videos display
 - **Dec 2024**: Added image thumbnails for all 365 videos (ffmpeg extraction, Object Storage)
 - **Dec 2024**: VideoCard now uses img elements for faster loading
 - **Dec 2024**: Integrated Object Storage for 365 videos
