@@ -20,63 +20,9 @@ const findVideoBySlug = (slug, videoList) => {
 };
 
 const VideoCard = ({ video, index, onVideoClick }) => {
-  const videoRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.3 }
-    );
-    if (videoRef.current) observer.observe(videoRef.current);
-    return () => {
-      if (videoRef.current) observer.unobserve(videoRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!thumbnailLoaded) {
-        setThumbnailLoaded(true);
-      }
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [thumbnailLoaded]);
-
-  useEffect(() => {
-    if (isVisible && videoRef.current && isPlaying) {
-      videoRef.current.play().catch(() => {});
-    } else if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  }, [isVisible, isPlaying]);
-
-  const handleVideoLoad = () => {
-    if (videoRef.current) {
-      try {
-        videoRef.current.currentTime = 0.5;
-      } catch (e) {
-        setThumbnailLoaded(true);
-      }
-    }
-  };
-
-  const handleSeeked = () => {
-    setThumbnailLoaded(true);
-  };
-
-  const handleCanPlay = () => {
-    if (!thumbnailLoaded) {
-      setThumbnailLoaded(true);
-    }
-  };
-
-  const handleVideoError = () => {
-    setThumbnailLoaded(true);
-  };
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   const handleDownload = (e) => {
     e.stopPropagation();
@@ -91,10 +37,7 @@ const VideoCard = ({ video, index, onVideoClick }) => {
     setTimeout(() => setIsDownloading(false), 1000);
   };
 
-  const handlePlayPause = (e) => {
-    e.stopPropagation();
-    setIsPlaying(!isPlaying);
-  };
+  const thumbnailSrc = video.thumbnailUrl || null;
 
   return (
     <motion.div
@@ -110,38 +53,35 @@ const VideoCard = ({ video, index, onVideoClick }) => {
         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         
         <div className="aspect-[9/16] relative overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50">
-          {!thumbnailLoaded && (
+          {!imageLoaded && !imageError && (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-8 h-8 border-2 border-purple-300 border-t-purple-600 rounded-full animate-spin"></div>
             </div>
           )}
-          <video
-            ref={videoRef}
-            src={video.src}
-            className={`w-full h-full object-cover transition-opacity duration-300 ${thumbnailLoaded ? 'opacity-100' : 'opacity-0'}`}
-            muted
-            loop
-            playsInline
-            webkit-playsinline="true"
-            x5-playsinline="true"
-            preload="auto"
-            onLoadedData={handleVideoLoad}
-            onSeeked={handleSeeked}
-            onCanPlay={handleCanPlay}
-            onError={handleVideoError}
-          />
+          
+          {thumbnailSrc && !imageError ? (
+            <img
+              src={thumbnailSrc}
+              alt={video.title}
+              className={`w-full h-full object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-200 to-purple-100">
+              <Play className="w-16 h-16 text-purple-400" />
+            </div>
+          )}
           
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
           
           <div className="absolute inset-0 flex items-center justify-center">
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handlePlayPause}
-              className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl opacity-80 hover:opacity-100 transition-opacity"
+              className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl opacity-80 group-hover:opacity-100 transition-opacity"
             >
-              {isPlaying ? <Pause className="w-6 h-6 md:w-7 md:h-7" /> : <Play className="w-6 h-6 md:w-7 md:h-7 ml-0.5" />}
-            </motion.button>
+              <Play className="w-6 h-6 md:w-7 md:h-7 ml-0.5" />
+            </motion.div>
           </div>
 
           <div className="absolute top-3 left-3">

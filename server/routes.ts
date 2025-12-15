@@ -9,6 +9,31 @@ const objectStorageClient = new Client();
 export async function registerRoutes(app: Express): Promise<Server> {
   await setupAuth(app);
 
+  // Serve thumbnails from Object Storage
+  app.get('/thumbnails/:filename', async (req, res) => {
+    try {
+      const filename = `thumbnails/${decodeURIComponent(req.params.filename)}`;
+      const result = await objectStorageClient.downloadAsBytes(filename);
+      
+      if (!result.ok || !result.value) {
+        return res.status(404).json({ error: "Thumbnail not found" });
+      }
+      
+      const data = Array.isArray(result.value) ? result.value[0] : result.value;
+      const buffer = Buffer.from(data);
+      
+      res.set({
+        'Content-Type': 'image/jpeg',
+        'Content-Length': buffer.length,
+        'Cache-Control': 'public, max-age=604800',
+      });
+      res.send(buffer);
+    } catch (error) {
+      console.error("Error serving thumbnail:", error);
+      res.status(500).json({ error: "Failed to serve thumbnail" });
+    }
+  });
+
   // Serve videos from Object Storage with range request support
   app.get('/videos/:filename', async (req, res) => {
     try {
