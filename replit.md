@@ -11,6 +11,8 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 
 ## Recent Changes
 
+- **Dec 2024**: Added image thumbnails for all 365 videos (ffmpeg extraction, Object Storage)
+- **Dec 2024**: VideoCard now uses img elements for faster loading
 - **Dec 2024**: Integrated Object Storage for 365 videos
 - **Dec 2024**: Added video indexing script to import videos from Object Storage to database
 - **Dec 2024**: Created /videos/:filename endpoint to serve videos from Object Storage
@@ -57,8 +59,9 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 
 ### Key Files
 - `server/` - Express backend with auth and API
-- `server/routes.ts` - API routes including video serving from Object Storage
+- `server/routes.ts` - API routes including video and thumbnail serving from Object Storage
 - `scripts/indexVideos.ts` - Script to index Object Storage videos into database
+- `scripts/generateThumbnails.ts` - Script to generate thumbnails from videos using ffmpeg
 - `shared/schema.ts` - Drizzle database schema
 - `src/App.jsx` - Main React app
 - `src/components/AdminPanel.jsx` - Admin dashboard
@@ -68,10 +71,11 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 ### Database Schema
 - `sessions` - Auth session storage
 - `users` - User accounts with isAdmin flag
-- `videos` - Video metadata (title, description, category, src)
+- `videos` - Video metadata (title, description, category, src, thumbnailUrl)
 
 ### API Routes
 - `GET /videos/:filename` - Serve video file from Object Storage (public)
+- `GET /thumbnails/:filename` - Serve thumbnail image from Object Storage (public)
 - `GET /api/videos` - List all videos (public)
 - `GET /api/auth/user` - Get current user (authenticated)
 - `POST /api/admin/videos` - Create video (admin)
@@ -100,3 +104,5 @@ Design style: Syllaby Light Theme - white (#FFFFFF) background, purple-600/purpl
 - Admin panel requires isAdmin = 'true' in users table
 - Video files stored in Replit Object Storage, served via /videos/:filename
 - To re-index videos from Object Storage, run: `npx tsx scripts/indexVideos.ts`
+- To regenerate thumbnails, run: `npx tsx scripts/generateThumbnails.ts`
+- Thumbnails stored in Object Storage under `thumbnails/` prefix
